@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'dev.live'
+version = '1.0.0'
+base { archivesName = 'SpyglassZoomConfiguration' }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+neoForge {
+    // NeoForge 1.21.1. If your pack uses a different 21.1.x build, this can be aligned later.
+    version = '21.1.219'
+    mods {
+        spyglasszoomconfiguration {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': project.version
+    }
+}

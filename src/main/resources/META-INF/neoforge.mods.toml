@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="spyglasszoomconfiguration"
+version="${version}"
+displayName="Spyglass Zoom Configuration"
+authors="Live"
+description='''Client-side configurable zoom factors for the vanilla spyglass and the Astral Sorcery Astrolabe. Astral Sorcery is optional.'''
+
+[[mixins]]
+config="spyglasszoomconfiguration.mixins.json"
